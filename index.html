@@ -317,29 +317,26 @@
     let current = 0;
     let lastMessage = -1;
 
-    const messages = [
-      {
-        text: "Você é incrível exatamente do jeito que você é.",
-        author: "Bruno Mars",
-        music: "https://open.spotify.com/track/47Slg6LuqLaX0VodpSCvPt?si=2PUCxXW7SumgtHgvIh4P9g&utm_source=copy-link"
-      },
-      {
-        text: "Se o mundo estivesse acabando, eu gostaria de estar ao seu lado.",
-        author: "Bruno Mars & Lady Gaga",
-        music: "https://open.spotify.com/track/2plbrEY59IikOBgBGLjaoe?si=-daQ2xIBQFib3R1OdWNJww&utm_source=copy-link&sci=spotify%3Acard-config%3A2GW37jMJx66eu1vl3viEuG"
-      }
-    ];
+    const messages = [];
 
     function chooseMessage() {
       let index;
       do {
         index = Math.floor(Math.random() * messages.length);
       } while (messages.length > 1 && index === lastMessage);
+      if (!messages.length) {
+        messageElement.textContent = "Novas mensagens estarão disponíveis em breve.";
+        authorElement.textContent = "";
+        musicLink.removeAttribute("href");
+        musicLink.setAttribute("aria-disabled", "true");
+        return;
+      }
       lastMessage = index;
       const message = messages[index];
       messageElement.textContent = `“${message.text}”`;
       authorElement.textContent = `— ${message.author}`;
       musicLink.href = message.music;
+      musicLink.removeAttribute("aria-disabled");
     }
 
     function showScreen(index) {
