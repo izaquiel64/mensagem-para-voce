@@ -292,12 +292,12 @@
 
     <section class="screen" id="screen-1" aria-labelledby="letter-title" aria-hidden="true">
       <article class="letter">
-        <p class="quote" id="letter-title">“Você é incrível exatamente do jeito que você é.”</p>
-        <p class="author">— Bruno Mars</p>
+        <p class="quote" id="letter-title"></p>
+        <p class="author" id="letter-author"></p>
       </article>
       <div class="music-box">
         <p>Ouça a música desta mensagem</p>
-        <a class="btn" href="https://open.spotify.com/track/47Slg6LuqLaX0VodpSCvPt?si=2PUCxXW7SumgtHgvIh4P9g&utm_source=copy-link" target="_blank" rel="noopener noreferrer">Reproduzir música</a>
+        <a class="btn" id="music-link" href="#" target="_blank" rel="noopener noreferrer">Reproduzir música</a>
       </div>
       <button class="btn secondary" type="button" data-prev>Voltar</button>
     </section>
@@ -311,7 +311,36 @@
   <script>
     const screens = [...document.querySelectorAll(".screen")];
     const dots = [...document.querySelectorAll(".dots button")];
+    const messageElement = document.querySelector("#letter-title");
+    const authorElement = document.querySelector("#letter-author");
+    const musicLink = document.querySelector("#music-link");
     let current = 0;
+    let lastMessage = -1;
+
+    const messages = [
+      {
+        text: "Você é incrível exatamente do jeito que você é.",
+        author: "Bruno Mars",
+        music: "https://open.spotify.com/track/47Slg6LuqLaX0VodpSCvPt?si=2PUCxXW7SumgtHgvIh4P9g&utm_source=copy-link"
+      },
+      {
+        text: "Se o mundo estivesse acabando, eu gostaria de estar ao seu lado.",
+        author: "Bruno & Lady Gaga",
+        music: "https://open.spotify.com/track/2plbrEY59IikOBgBGLjaoe?si=-daQ2xIBQFib3R1OdWNJww&utm_source=copy-link&sci=spotify%3Acard-config%3A2GW37jMJx66eu1vl3viEuG"
+      }
+    ];
+
+    function chooseMessage() {
+      let index;
+      do {
+        index = Math.floor(Math.random() * messages.length);
+      } while (messages.length > 1 && index === lastMessage);
+      lastMessage = index;
+      const message = messages[index];
+      messageElement.textContent = `“${message.text}”`;
+      authorElement.textContent = `— ${message.author}`;
+      musicLink.href = message.music;
+    }
 
     function showScreen(index) {
       current = Math.max(0, Math.min(index, screens.length - 1));
@@ -328,7 +357,10 @@
 
     }
 
-    document.querySelectorAll("[data-next]").forEach(button => button.addEventListener("click", () => showScreen(current + 1)));
+    document.querySelectorAll("[data-next]").forEach(button => button.addEventListener("click", () => {
+      chooseMessage();
+      showScreen(current + 1);
+    }));
     document.querySelectorAll("[data-prev]").forEach(button => button.addEventListener("click", () => showScreen(current - 1)));
     dots.forEach((dot, i) => dot.addEventListener("click", () => showScreen(i)));
 
